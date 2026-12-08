@@ -1,173 +1,149 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contactez-nous</title>
-    <style>
-        /* Styles de base */
-        :root {
-            --color-gray: #737888;
-            --color-lighter-gray: #e3e5ed;
-            --color-light-gray: #f7f7fa;
-            --color-primary: #f79aea;
-            --color-secondary: #e6e6fa;
-            --color-text: #343a40;
-            --color-white: #ffffff;
-        }
-
-        *, *:before, *:after {
-            box-sizing: inherit;
-        }
-
-        html {
-            font-family: "Inter", sans-serif;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Roboto', sans-serif;
-            background-color: #fcf7fd;
-            color: var(--color-text);
-        }
-
-        /* Barre violette clair en haut avec les liens */
-        .top-bar {
-            background-color: #f3e5f5; /* Violet très clair */
-            padding: 15px 20px; /* Barre plus épaisse */
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Ombre légère */
-        }
-
-        .top-bar .header {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .top-bar .top-links a {
-            text-decoration: none;
-            color: var(--color-text);
-            margin-left: 20px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .top-bar .top-links a:hover {
-            color: var(--color-primary);
-        }
-
-        /* Conteneur pour le texte au milieu de la page */
-        .text-container {
-            text-align: center;
-            margin: auto;
-            max-width: 600px;
-            padding: 40px;
-            background: rgba(255, 255, 255, 0.8); /* Fond semi-transparent */
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-            z-index: 1;
-            position: relative;
-            margin-top: 100px;
-            overflow: hidden;
-        }
-
-        /* Vidéo en arrière-plan du cadre "Contactez-nous" */
-        .text-container::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('https://videos.pexels.com/video-files/854701/854701-sd_640_360_24fps.mp4') no-repeat center center/cover;
-            z-index: -1;
-            filter: blur(5px); /* Flou léger pour la vidéo */
-        }
-
-        .text-container h1 {
-            font-size: 48px;
-            font-weight: bold;
-            background: linear-gradient(45deg, #ffb6c1, #e6e6fa);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin: 0 0 20px 0;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .text-container p {
-            font-size: 24px;
-            color: var(--color-text);
-            margin: 10px 0;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .text-container p strong {
-            color: #ff69b4;
-        }
-
-        /* Animation pour le conteneur */
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .text-container {
-            animation: fadeIn 1s ease-out;
-        }
-
-        /* Effet de survol sur les liens */
-        .top-links a {
-            position: relative;
-        }
-
-        .top-links a::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            background-color: var(--color-primary);
-            bottom: -5px;
-            left: 0;
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.3s ease;
-        }
-
-        .top-links a:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Fleur de Mot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--rose:#f0a0bf;--rose-light:#fce8f0;--rose-deep:#c85c8a;--lav:#e8d5f5;--lav-deep:#9b7bb8;--cream:#fdf7f9;--gold:#c9956e;--dark:#2d1f27;--muted:#8e7d87;--white:#fff;--sh:rgba(200,92,138,.15)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,247,249,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(240,160,191,.2);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 2px 24px var(--sh)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--rose-deep);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:.9rem;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--rose);transition:width .3s}
+.nav-links a:hover{color:var(--rose-deep)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--rose-deep)!important;color:#fff!important;padding:9px 22px;border-radius:30px}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px}
+.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(253,247,249,.98);padding:20px 30px 28px;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:4px}
+.nav-links.open li{width:100%}.nav-links.open a{display:block;padding:10px 0;border-bottom:1px solid rgba(240,160,191,.15)}
+.page-header{padding:110px 60px 50px;text-align:center;background:linear-gradient(160deg,var(--rose-light) 0%,var(--lav) 50%,var(--cream) 100%)}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);color:var(--rose-deep);font-size:.73rem;padding:5px 14px;border-radius:20px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);margin-bottom:12px}
+.page-header h1 em{font-style:italic;color:var(--rose-deep)}
+.page-header p{color:var(--muted);max-width:480px;margin:0 auto;line-height:1.6}
+.contact-section{padding:70px 60px 90px}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:60px;align-items:start}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:8px}
+.contact-info p{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:36px}
+.info-cards{display:flex;flex-direction:column;gap:16px}
+.info-card{display:flex;align-items:flex-start;gap:16px;background:#fff;border-radius:14px;padding:20px;border:1px solid rgba(240,160,191,.15);transition:all .3s}
+.info-card:hover{box-shadow:0 8px 28px var(--sh);border-color:var(--rose-light)}
+.info-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.icon-rose{background:var(--rose-light);color:var(--rose-deep)}.icon-lav{background:var(--lav);color:var(--lav-deep)}.icon-gold{background:#fde8d5;color:var(--gold)}
+.info-text strong{display:block;font-size:.9rem;margin-bottom:3px}
+.info-text span{font-size:.82rem;color:var(--muted)}
+.info-text a{text-decoration:none;color:var(--muted);transition:color .3s}
+.info-text a:hover{color:var(--rose-deep)}
+.social-row{display:flex;gap:10px;margin-top:28px}
+.social-btn{width:40px;height:40px;border-radius:50%;background:var(--rose-light);color:var(--rose-deep);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.9rem;transition:all .3s}
+.social-btn:hover{background:var(--rose-deep);color:#fff;transform:translateY(-2px)}
+.form-card{background:#fff;border-radius:20px;padding:40px;box-shadow:0 8px 40px var(--sh)}
+.form-card h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:6px}
+.form-card p{font-size:.85rem;color:var(--muted);margin-bottom:28px}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:.85rem;font-weight:500;margin-bottom:8px;color:var(--dark)}
+.form-input,.form-textarea,.form-select{width:100%;padding:12px 16px;border:1.5px solid rgba(240,160,191,.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--dark);background:#fff;transition:border-color .3s;outline:none}
+.form-textarea{resize:vertical;min-height:130px;line-height:1.6}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:var(--rose-deep)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-submit{width:100%;padding:14px;background:var(--rose-deep);color:#fff;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(200,92,138,.35)}
+.btn-submit:hover{background:#a8457a;transform:translateY(-2px)}
+.success-msg{display:none;padding:14px 20px;background:#e8f8f0;border:1px solid #7bc8a4;border-radius:10px;color:#2d7a5c;font-size:.88rem;margin-top:16px;text-align:center}
+footer{background:#2d1f27;color:rgba(255,255,255,.65);padding:60px 60px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:14px}
+.footer-brand p{font-size:.84rem;line-height:1.75;margin-bottom:24px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .3s}
+.footer-socials a:hover{background:var(--rose);transform:translateY(-2px)}
+.footer-col h4{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{text-decoration:none;color:rgba(255,255,255,.55);font-size:.84rem;transition:color .3s}
+.footer-col ul li a:hover{color:#fce8f0}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+@media(max-width:1024px){.navbar{padding:0 30px}.page-header,.contact-section{padding-left:30px;padding-right:30px}.contact-inner{grid-template-columns:1fr;gap:40px}.footer-top{grid-template-columns:1fr 1fr;gap:40px}footer{padding-left:30px;padding-right:30px}}
+@media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.page-header{padding:90px 20px 40px}.contact-section{padding:50px 20px 70px}.form-row{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}footer{padding:44px 20px 20px}}
+</style>
 </head>
 <body>
-    <!-- Barre violette clair en haut avec les liens -->
-    <div class="top-bar">
-        <div class="header">
-            <div class="top-links">
-                <a href="pageacceuil.html">Accueil</a>
-                <a href="pagedeconnexion.html">Connexion</a>
-                <a href="pagelivraison.html">Livraison</a>
-                <a href="pagecontact.html">Contact</a>
-            </div>
+<nav class="navbar" id="navbar">
+  <a href="pageacceuil.html" class="nav-logo">Fleur de Mot <span>✦</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="pageacceuil.html">Accueil</a></li>
+    <li><a href="pageproduit.html">Collections</a></li>
+    <li><a href="pagecreation.html">Créer</a></li>
+    <li><a href="pagelivraison.html">Livraison</a></li>
+    <li><a href="pagecontact.html">Contact</a></li>
+    <li><a href="pagedeconnexion.HTML" class="nav-cta">Connexion</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header">
+  <div class="tag-pill"><i class="fas fa-envelope"></i> Contactez-nous</div>
+  <h1>On est là pour <em>vous aider</em></h1>
+  <p>Une question sur une commande, une idée de personnalisation ? Écrivez-nous, nous répondons dans les 24h.</p>
+</div>
+<section class="contact-section">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Restons en contact</h2>
+      <p>Notre équipe est disponible du lundi au vendredi de 9h à 18h. Nous répondons généralement dans les 24h.</p>
+      <div class="info-cards">
+        <div class="info-card"><div class="info-icon icon-rose"><i class="fas fa-phone"></i></div><div class="info-text"><strong>Téléphone</strong><span><a href="tel:+213362270150">03 62 27 01 50</a></span></div></div>
+        <div class="info-card"><div class="info-icon icon-lav"><i class="fas fa-envelope"></i></div><div class="info-text"><strong>Email</strong><span><a href="mailto:contact@fleurdemot.dz">contact@fleurdemot.dz</a></span></div></div>
+        <div class="info-card"><div class="info-icon icon-gold"><i class="fas fa-map-marker-alt"></i></div><div class="info-text"><strong>Boutique</strong><span>Alger Centre, Algérie</span></div></div>
+        <div class="info-card"><div class="info-icon icon-rose"><i class="fas fa-clock"></i></div><div class="info-text"><strong>Horaires</strong><span>Lundi – Vendredi : 9h00 – 18h00</span></div></div>
+      </div>
+      <div class="social-row">
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-tiktok"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-pinterest"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Envoyez-nous un message</h3>
+      <p>Remplissez le formulaire et nous vous répondrons rapidement.</p>
+      <form id="contactForm" onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Prénom</label><input class="form-input" type="text" placeholder="Votre prénom" required></div>
+          <div class="form-group"><label class="form-label">Nom</label><input class="form-input" type="text" placeholder="Votre nom" required></div>
         </div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="votre@email.com" required></div>
+        <div class="form-group"><label class="form-label">Sujet</label><select class="form-select"><option value="">Choisir un sujet...</option><option>Question sur une commande</option><option>Personnalisation spéciale</option><option>Problème de livraison</option><option>Collaboration / partenariat</option><option>Autre</option></select></div>
+        <div class="form-group"><label class="form-label">Votre message</label><textarea class="form-textarea" placeholder="Décrivez votre demande..." required></textarea></div>
+        <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Envoyer le message</button>
+        <div class="success-msg" id="successMsg"><i class="fas fa-check-circle"></i> Message envoyé ! Nous vous répondrons dans les 24h. Merci 💕</div>
+      </form>
     </div>
-
-    <!-- Conteneur pour le texte au milieu de la page -->
-    <div class="text-container">
-        <h1>Contactez-nous</h1>
-        <p><strong>Téléphone :</strong> 03 62 27 01 50</p>
-        <p>Du lundi au vendredi 9h-12h et 14h-18h</p>
-        <p><strong>Email :</strong> flowershop@gmail.com</p>
+  </div>
+</section>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><h3>Fleur de Mot ✦</h3><p>La marque émotionnelle qui transforme vos mots en souvenirs inoubliables.</p><div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h4>Explorer</h4><ul><li><a href="pageacceuil.html">Accueil</a></li><li><a href="pageproduit.html">Collections</a></li><li><a href="pagecreation.html">Créer une carte</a></li></ul></div>
+      <div class="footer-col"><h4>Occasions</h4><ul><li><a href="pageproduit.html">Anniversaire</a></li><li><a href="pageproduit.html">Amour</a></li><li><a href="pageproduit.html">Mariage</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="pagecontact.html">Nous contacter</a></li><li><a href="pagedeconnexion.HTML">Connexion</a></li><li><a href="#">FAQ</a></li></ul></div>
     </div>
-
-    <!-- Lien vers le fichier JavaScript externe -->
-    <script src="js/script.js"></script>
+    <div class="footer-bottom"><span>© 2026 Fleur de Mot. Tous droits réservés.</span><span>Fait avec 💕 pour chaque moment précieux</span></div>
+  </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function submitForm(e){e.preventDefault();document.getElementById('successMsg').style.display='block';e.target.reset();setTimeout(()=>{document.getElementById('successMsg').style.display='none'},5000);}
+</script>
 </body>
 </html>
