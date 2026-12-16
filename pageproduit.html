@@ -1,470 +1,162 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Grid with Buttons</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        /* Styles de base */
-        :root {
-            --color-primary: #e6e6fa; /* Violet clair */
-            --color-secondary: #f79aea; /* Rose */
-            --color-text: #343a40; /* Noir */
-            --color-white: #ffffff; /* Blanc */
-            --color-gray: #737888; /* Gris */
-            --color-light-gray: #f7f7fa; /* Gris clair */
-            --color-dark-gray: #555; /* Gris foncé */
-            --color-shadow: rgba(0, 0, 0, 0.1); /* Ombre légère */
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Roboto', sans-serif;
-            background-color: var(--color-light-gray);
-            color: var(--color-text);
-            line-height: 1.6;
-        }
-
-        /* Barre violette clair en haut (élargie) */
-        .top-bar {
-            background-color: var(--color-primary);
-            padding: 20px 20px; /* Élargissement de la barre */
-            box-shadow: 0 2px 5px var(--color-shadow);
-        }
-
-        .header {
-            display: flex;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        .top-links a {
-            color: var(--color-text);
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .top-links a:hover {
-            color: var(--color-secondary);
-        }
-
-        /* Phrase de bienvenue centrée */
-        .welcome-message {
-            text-align: center;
-            font-size: 1.8rem;
-            font-weight: bold;
-            margin: 30px 0;
-            color: var(--color-text);
-            padding: 0 20px;
-        }
-
-        /* Galerie d'images */
-        .gallery {
-            text-align: center;
-            margin: 20px 0;
-            padding: 0 20px;
-            position: relative;
-            height: 300px; /* Hauteur fixe pour la galerie */
-            overflow: hidden;
-        }
-
-        .gallery img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 10px;
-            position: absolute;
-            top: 0;
-            left: 0;
-            opacity: 0;
-            transition: opacity 1s ease-in-out;
-        }
-
-        .gallery img.active {
-            opacity: 1;
-        }
-
-        /* Conteneur principal */
-        .container {
-            padding: 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Grille de produits */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-        }
-
-        .product-item {
-            background-color: var(--color-white);
-            border-radius: 10px;
-            box-shadow: 0 4px 8px var(--color-shadow);
-            overflow: hidden;
-            text-align: center;
-            padding: 20px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .product-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .product-item img {
-            max-width: 100%;
-            height: 200px; /* Hauteur fixe pour les images */
-            object-fit: cover; /* Pour éviter la déformation */
-            border-radius: 10px;
-            margin-bottom: 15px;
-        }
-
-        .product-item h3 {
-            font-size: 1.3rem;
-            margin: 15px 0;
-            color: var(--color-text);
-            flex-grow: 1; /* Pour aligner les titres */
-        }
-
-        .product-item p {
-            font-size: 1rem;
-            color: var(--color-gray);
-            margin-bottom: 15px;
-        }
-
-        .button-group {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin-bottom: 15px;
-        }
-
-        .button-group button {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 5px;
-            background-color: var(--color-primary);
-            color: var(--color-text);
-            cursor: pointer;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .button-group button:hover {
-            background-color: var(--color-secondary);
-            color: var(--color-white);
-        }
-
-        .button-group button.active {
-            background-color: var(--color-secondary); /* Couleur pour les boutons actifs */
-            color: var(--color-white);
-        }
-
-        .button-group button.inactive {
-            background-color: var(--color-primary); /* Couleur pour les boutons inactifs */
-            color: var(--color-text);
-        }
-
-        .add-to-cart {
-            display: inline-block;
-            padding: 10px 20px;
-            background-color: var(--color-secondary);
-            color: var(--color-white);
-            text-decoration: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
-
-        .add-to-cart:hover {
-            background-color: #f472b6; /* Une teinte plus foncée de rose */
-        }
-
-        /* Section de contact en bas de la page */
-        .contact-footer {
-            text-align: center;
-            padding: 30px 20px;
-            background-color: var(--color-primary);
-            color: var(--color-text);
-            margin-top: 40px;
-            font-size: 1.1rem;
-            box-shadow: 0 -2px 5px var(--color-shadow);
-        }
-
-        .contact-footer p {
-            margin: 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .welcome-message {
-                font-size: 1.5rem;
-            }
-
-            .product-grid {
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            }
-
-            .button-group {
-                flex-direction: column;
-                gap: 5px;
-            }
-
-            .button-group button {
-                width: 100%;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .top-links a {
-                margin: 0 10px;
-                font-size: 0.9rem;
-            }
-
-            .welcome-message {
-                font-size: 1.3rem;
-            }
-
-            .product-item h3 {
-                font-size: 1.1rem;
-            }
-
-            .product-item p {
-                font-size: 0.9rem;
-            }
-
-            .add-to-cart {
-                padding: 8px 16px;
-                font-size: 0.9rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collections — Fleur de Mot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--rose:#f0a0bf;--rose-light:#fce8f0;--rose-deep:#c85c8a;--lav:#e8d5f5;--lav-deep:#9b7bb8;--cream:#fdf7f9;--gold:#c9956e;--dark:#2d1f27;--muted:#8e7d87;--white:#fff;--sh:rgba(200,92,138,.15)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,247,249,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(240,160,191,.2);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 2px 24px var(--sh)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--rose-deep);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:.9rem;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--rose);transition:width .3s}
+.nav-links a:hover{color:var(--rose-deep)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--rose-deep)!important;color:#fff!important;padding:9px 22px;border-radius:30px}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px}
+.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(253,247,249,.98);padding:20px 30px 28px;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:4px}
+.nav-links.open li{width:100%}.nav-links.open a{display:block;padding:10px 0;border-bottom:1px solid rgba(240,160,191,.15)}
+.page-header{padding:110px 60px 50px;background:linear-gradient(160deg,var(--rose-light) 0%,var(--lav) 50%,var(--cream) 100%);text-align:center}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);color:var(--rose-deep);font-size:.73rem;padding:5px 14px;border-radius:20px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);margin-bottom:12px}
+.page-header h1 em{font-style:italic;color:var(--rose-deep)}
+.page-header p{color:var(--muted);font-size:.95rem;max-width:500px;margin:0 auto}
+.filter-wrap{position:sticky;top:72px;z-index:900;background:rgba(253,247,249,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,160,191,.2);padding:16px 60px}
+.filter-inner{max-width:1200px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.filter-btn{padding:8px 20px;border-radius:30px;border:1.5px solid rgba(240,160,191,.4);background:transparent;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.84rem;color:var(--muted);transition:all .3s;font-weight:500}
+.filter-btn:hover{border-color:var(--rose);color:var(--rose-deep)}
+.filter-btn.active{background:var(--rose-deep);border-color:var(--rose-deep);color:#fff}
+.products-section{padding:50px 60px 90px}
+.products-inner{max-width:1200px;margin:0 auto}
+.products-count{font-size:.85rem;color:var(--muted);margin-bottom:28px}
+.products-count strong{color:var(--dark)}
+.products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.product-card{background:#fff;border-radius:16px;overflow:hidden;transition:all .4s;border:1px solid rgba(240,160,191,.12);cursor:pointer}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px var(--sh);border-color:var(--rose-light)}
+.product-card.hidden{display:none}
+.product-img-wrap{position:relative;overflow:hidden;height:220px}
+.product-img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.product-card:hover .product-img{transform:scale(1.08)}
+.product-badge{position:absolute;top:14px;left:14px;background:var(--rose-deep);color:#fff;font-size:.68rem;padding:5px 12px;border-radius:20px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.product-badge.new{background:var(--lav-deep)}.product-badge.best{background:var(--gold)}
+.product-fav{position:absolute;top:12px;right:12px;width:34px;height:34px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem;box-shadow:0 2px 8px rgba(0,0,0,.12);transition:all .3s;cursor:pointer;border:none}
+.product-fav:hover{background:var(--rose-light);color:var(--rose-deep)}
+.product-fav.active{background:var(--rose-light);color:var(--rose-deep)}
+.product-body{padding:20px}
+.product-cat{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;font-weight:500}
+.product-name{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:8px;line-height:1.3}
+.product-desc{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.product-footer{display:flex;align-items:center;justify-content:space-between}
+.product-price strong{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--rose-deep)}
+.product-price span{font-size:.75rem;color:var(--muted);display:block;margin-top:1px}
+.btn-add{display:inline-flex;align-items:center;gap:7px;background:var(--rose-deep);color:#fff;text-decoration:none;padding:9px 18px;border-radius:30px;font-size:.8rem;font-weight:500;transition:all .3s;border:none;cursor:pointer;font-family:'DM Sans',sans-serif}
+.btn-add:hover{background:#a8457a;transform:translateY(-1px)}
+.cta-banner{background:linear-gradient(135deg,var(--rose-deep) 0%,#8b3576 100%);padding:60px;text-align:center;position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;width:400px;height:400px;background:rgba(255,255,255,.05);border-radius:50%;top:-150px;right:-100px}
+.cta-banner-inner{max-width:600px;margin:0 auto;position:relative;z-index:1}
+.cta-banner h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:#fff;margin-bottom:12px}
+.cta-banner p{color:rgba(255,255,255,.8);font-size:.9rem;margin-bottom:28px}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--rose-deep);text-decoration:none;padding:13px 30px;border-radius:50px;font-size:.9rem;font-weight:600;transition:all .3s}
+.btn-white:hover{background:var(--rose-light);transform:translateY(-2px)}
+footer{background:#2d1f27;color:rgba(255,255,255,.65);padding:60px 60px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:14px}
+.footer-brand p{font-size:.84rem;line-height:1.75;margin-bottom:24px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .3s}
+.footer-socials a:hover{background:var(--rose);transform:translateY(-2px)}
+.footer-col h4{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{text-decoration:none;color:rgba(255,255,255,.55);font-size:.84rem;transition:color .3s}
+.footer-col ul li a:hover{color:#fce8f0}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+@media(max-width:1024px){.navbar,.filter-wrap{padding-left:30px;padding-right:30px}.page-header,.products-section{padding-left:30px;padding-right:30px}.products-grid{grid-template-columns:repeat(2,1fr)}.footer-top{grid-template-columns:1fr 1fr;gap:40px}footer,.cta-banner{padding-left:30px;padding-right:30px}}
+@media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.filter-wrap{padding:14px 20px}.page-header{padding:90px 20px 40px}.products-section{padding:40px 20px 70px}.products-grid{grid-template-columns:1fr 1fr}.footer-top{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}footer{padding:44px 20px 20px}.cta-banner{padding:50px 20px}}
+@media(max-width:480px){.products-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-    <!-- Barre violette clair en haut (élargie) -->
-    <div class="top-bar">
-        <div class="header">
-            <div class="top-links">
-                <a href="pageacceuil.html">Accueil</a>
-                <a href="pagedeconnexion.html">Connexion</a>
-                <a href="pagelivraison.html">Livraison</a>
-                <a href="pagecontact.html">Contact</a>
-            </div>
-        </div>
+<nav class="navbar" id="navbar">
+  <a href="pageacceuil.html" class="nav-logo">Fleur de Mot <span>✦</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="pageacceuil.html">Accueil</a></li>
+    <li><a href="pageproduit.html">Collections</a></li>
+    <li><a href="pagecreation.html">Créer</a></li>
+    <li><a href="pagelivraison.html">Livraison</a></li>
+    <li><a href="pagecontact.html">Contact</a></li>
+    <li><a href="pagedeconnexion.HTML" class="nav-cta">Connexion</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header">
+  <div class="tag-pill"><i class="fas fa-layer-group"></i> Nos collections</div>
+  <h1>Trouvez la carte <em>parfaite</em></h1>
+  <p>Des designs exclusifs pour chaque occasion. Toutes nos cartes sont personnalisables avec votre message.</p>
+</div>
+<div class="filter-wrap">
+  <div class="filter-inner">
+    <button class="filter-btn active" onclick="filter('tout',this)">Tout voir</button>
+    <button class="filter-btn" onclick="filter('amour',this)">Amour & Romance</button>
+    <button class="filter-btn" onclick="filter('anniversaire',this)">Anniversaire</button>
+    <button class="filter-btn" onclick="filter('amitie',this)">Amitié</button>
+    <button class="filter-btn" onclick="filter('mariage',this)">Mariage</button>
+    <button class="filter-btn" onclick="filter('felicitations',this)">Félicitations</button>
+    <button class="filter-btn" onclick="filter('merci',this)">Merci</button>
+  </div>
+</div>
+<div class="products-section">
+  <div class="products-inner">
+    <div class="products-count">Affichage de <strong id="countDisplay">12</strong> cartes</div>
+    <div class="products-grid" id="productsGrid">
+      <div class="product-card" data-cat="amour"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=500&auto=format&fit=crop" alt="Éternellement Tien"><span class="product-badge best">Bestseller</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Amour & Romance</div><div class="product-name">Éternellement Tien</div><div class="product-desc">Pour dire je t'aime avec toute la profondeur de votre cœur.</div><div class="product-footer"><div class="product-price"><strong>1 500 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="anniversaire"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&fit=crop" alt="Doux Anniversaire"><span class="product-badge">Populaire</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Anniversaire</div><div class="product-name">Doux Anniversaire</div><div class="product-desc">Chaque année qui passe est une raison de plus de célébrer votre présence.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="amitie"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1490750967868-88df5691cc38?w=500&auto=format&fit=crop" alt="Âme Sœur"><span class="product-badge new">Nouveau</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Amitié</div><div class="product-name">Âme Sœur</div><div class="product-desc">Pour l'amie qui est bien plus qu'une amie — une sœur de cœur.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="mariage"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=500&auto=format&fit=crop" alt="Voeux de Bonheur"><span class="product-badge best">Bestseller</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Mariage & Fiançailles</div><div class="product-name">Vœux de Bonheur</div><div class="product-desc">Les plus beaux vœux pour le début d'une vie à deux magnifique.</div><div class="product-footer"><div class="product-price"><strong>1 800 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="felicitations"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=500&auto=format&fit=crop" alt="Bravo !"><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Félicitations</div><div class="product-name">Bravo, tu l'as fait !</div><div class="product-desc">Pour célébrer une réussite, un diplôme, une promotion — un moment de fierté.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="merci"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=500&auto=format&fit=crop" alt="Merci du Cœur"><span class="product-badge new">Nouveau</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Merci</div><div class="product-name">Merci du Fond du Cœur</div><div class="product-desc">Exprimer sa gratitude sincèrement, avec élégance et chaleur.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="amour"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1548438294-1ad5d5f4f063?w=500&auto=format&fit=crop" alt="Pétales & Promesses"><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Amour & Romance</div><div class="product-name">Pétales & Promesses</div><div class="product-desc">Une déclaration poétique pour l'être qui fait battre votre cœur.</div><div class="product-footer"><div class="product-price"><strong>1 500 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="anniversaire"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?w=500&auto=format&fit=crop" alt="Lumières d'Espoir"><span class="product-badge best">Bestseller</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Anniversaire</div><div class="product-name">Lumières d'Espoir</div><div class="product-desc">Comme une bougie qui brille — une carte qui illumine la journée.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="mariage"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1543364195-bfe6e4932397?w=500&auto=format&fit=crop" alt="Promesse d'Éternité"><span class="product-badge new">Nouveau</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Mariage & Fiançailles</div><div class="product-name">Promesse d'Éternité</div><div class="product-desc">Pour accompagner deux âmes qui s'unissent pour toujours.</div><div class="product-footer"><div class="product-price"><strong>1 800 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="amitie"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=500&auto=format&fit=crop" alt="Toujours Là"><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Amitié</div><div class="product-name">Toujours Là pour Toi</div><div class="product-desc">Pour rappeler à quelqu'un de spécial qu'il peut toujours compter sur vous.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="felicitations"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1495121553079-4c61bcce1894?w=500&auto=format&fit=crop" alt="Nouvelle Page"><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Félicitations</div><div class="product-name">Nouvelle Page, Nouveau Chapitre</div><div class="product-desc">Pour marquer le début d'une belle aventure — un nouveau travail, un nouveau départ.</div><div class="product-footer"><div class="product-price"><strong>1 200 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
+      <div class="product-card" data-cat="merci"><div class="product-img-wrap"><img class="product-img" src="https://images.unsplash.com/photo-1562887245-39b27d1b7c40?w=500&auto=format&fit=crop" alt="Lumière dans ma Vie"><span class="product-badge">Populaire</span><button class="product-fav" onclick="toggleFav(this)"><i class="far fa-heart"></i></button></div><div class="product-body"><div class="product-cat">Merci</div><div class="product-name">Tu es la Lumière dans ma Vie</div><div class="product-desc">Pour remercier quelqu'un d'avoir apporté de la lumière dans vos jours sombres.</div><div class="product-footer"><div class="product-price"><strong>1 500 DA</strong><span>+ livraison</span></div><a href="pagecreation.html" class="btn-add"><i class="fas fa-pen-nib"></i> Personnaliser</a></div></div></div>
     </div>
-
-    <!-- Phrase de bienvenue centrée -->
-    <div class="welcome-message">
-        Bienvenue, là où chaque fleur illumine votre journée !
+  </div>
+</div>
+<div class="cta-banner">
+  <div class="cta-banner-inner">
+    <h2>Votre carte, votre message unique</h2>
+    <p>Aucune carte ne vous correspond exactement ? Créez la vôtre de A à Z avec notre outil de personnalisation.</p>
+    <a href="pagecreation.html" class="btn-white"><i class="fas fa-pen-nib"></i> Créer ma carte sur mesure</a>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><h3>Fleur de Mot ✦</h3><p>La marque émotionnelle qui transforme vos mots en souvenirs inoubliables. Des cartes personnalisées avec âme, créées avec amour.</p><div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h4>Explorer</h4><ul><li><a href="pageacceuil.html">Accueil</a></li><li><a href="pageproduit.html">Collections</a></li><li><a href="pagecreation.html">Créer une carte</a></li><li><a href="pagelivraison.html">Livraison</a></li></ul></div>
+      <div class="footer-col"><h4>Occasions</h4><ul><li><a href="#">Anniversaire</a></li><li><a href="#">Amour & Romance</a></li><li><a href="#">Mariage</a></li><li><a href="#">Amitié</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="pagecontact.html">Nous contacter</a></li><li><a href="pagedeconnexion.HTML">Connexion</a></li><li><a href="#">FAQ</a></li></ul></div>
     </div>
-
-    <!-- Galerie d'images -->
-    <div class="gallery">
-        <img src="https://i.123fleurs.com/18/images/marketing/slideshow/fr/nouvel-an-2.jpg" alt="Image 1" class="active">
-        <img src="https://i.123fleurs.com/18/images/marketing/slideshow/fr/hp-deuil-1.jpg" alt="Image 2">
-        <img src="https://i.123fleurs.com/18/images/marketing/slideshow/fr/hp-tulipes-1.jpg" alt="Image 3">
-    </div>
-
-    <div class="container">
-        <div class="product-grid">
-            <!-- Ligne 1 -->
-            <div class="product-item">
-                <img src="https://media.istockphoto.com/id/155357427/photo/bouquet.webp?a=1&b=1&s=612x612&w=0&k=20&c=ZQQMp32H6tbjIbRtGJohn3nvMCuiuvYCZBdbIks6qKs=" alt="Bouquet Douceur de tulipes et roses">
-                <h3>Bouquet Douceur de tulipes et roses</h3>
-                <p>Prix : <span class="price" data-price-petit="34.00" data-price-grand="44.00">34,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://plus.unsplash.com/premium_photo-1676107105695-5c7393154849?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Ym91cXVldCUyMG9fJTIwZmxvd2Vyc3xlbnwwfHwwfHx8MA%3D%3D" alt="Bouquet Rabie">
-                <h3>Bouquet Rabie</h3>
-                <p>Prix : <span class="price" data-price-petit="32.00" data-price-grand="42.00">32,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://plus.unsplash.com/premium_photo-1669997826684-785d9039f547?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Ym91cXVldCUyMG9fJTIwZmxvd2VycyUyMFJFRHxlbnwwfHwwfHx8MA%3D%3D" alt="Bouquet Naital">
-                <h3>Bouquet Naital</h3>
-                <p>Prix : <span class="price" data-price-petit="30.00" data-price-grand="40.00">30,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-
-            <!-- Ligne 2 -->
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/4499854/pexels-photo-4499854.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Élégance">
-                <h3>Bouquet Élégance</h3>
-                <p>Prix : <span class="price" data-price-petit="40.00" data-price-grand="50.00">40,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/7910902/pexels-photo-7910902.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Printemps">
-                <h3>Bouquet Printemps</h3>
-                <p>Prix : <span class="price" data-price-petit="28.00" data-price-grand="38.00">28,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/931147/pexels-photo-931147.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Romantique">
-                <h3>Bouquet Romantique</h3>
-                <p>Prix : <span class="price" data-price-petit="35.00" data-price-grand="45.00">35,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-
-            <!-- Ligne 3 -->
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/1488310/pexels-photo-1488310.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Classique">
-                <h3>Bouquet Classique</h3>
-                <p>Prix : <span class="price" data-price-petit="38.00" data-price-grand="48.00">38,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/112396/pexels-photo-112396.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Moderne">
-                <h3>Bouquet El Yasmine</h3>
-                <p>Prix : <span class="price" data-price-petit="42.00" data-price-grand="52.00">42,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://images.pexels.com/photos/3972697/pexels-photo-3972697.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Bouquet Naturel">
-                <h3>Bouquet Naturel</h3>
-                <p>Prix : <span class="price" data-price-petit="29.00" data-price-grand="39.00">29,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-
-            <!-- Nouveaux bouquets ajoutés -->
-            <div class="product-item">
-                <img src="https://i.123fleurs.com/18/images/produits/bouquet-pour-toi-livraison-de-fleurs-400x400-48151.jpg" alt="Bouquet Pour Toi">
-                <h3>Bouquet Pour Toi</h3>
-                <p>Prix : <span class="price" data-price-petit="36.00" data-price-grand="46.00">36,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ_QGrYLMVB-hmLBGxtvg4hGZU-75QK-xzfQ&s" alt="Bouquet Éclat">
-                <h3>Bouquet Éclat</h3>
-                <p>Prix : <span class="price" data-price-petit="33.00" data-price-grand="43.00">33,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhXr4DvvgR-YxweBrgIkf1KSh3f99-8S-W-w&s" alt="Bouquet Harmonie">
-                <h3>Bouquet Harmonie</h3>
-                <p>Prix : <span class="price" data-price-petit="37.00" data-price-grand="47.00">37,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-            <div class="product-item">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbN_bIkd8cgVPoBmWD3dvpfZQJKyWWY-DmXw&s" alt="Bouquet Sérénité">
-                <h3>Bouquet Sérénité</h3>
-                <p>Prix : <span class="price" data-price-petit="39.00" data-price-grand="49.00">39,00 €</span></p>
-                <div class="button-group">
-                    <button onclick="updatePrice(this, 'petit')">Petit</button>
-                    <button onclick="updatePrice(this, 'grand')">Grand</button>
-                </div>
-                <a href="pagelivraison.html" class="add-to-cart">Acheter</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Nouvelle section en bas de la page -->
-    <div class="contact-footer">
-        <p>Vous avez une question ou souhaitez passer commande ? Contactez-nous directement.</p>
-    </div>
-
-    <!-- Lien vers le fichier JavaScript externe -->
-    <script>
-        // Fonction pour changer les images automatiquement
-        function changeGalleryImages() {
-            const images = document.querySelectorAll('.gallery img');
-            let currentIndex = 0;
-
-            setInterval(() => {
-                // Masquer toutes les images
-                images.forEach(img => img.classList.remove('active'));
-
-                // Afficher l'image suivante
-                currentIndex = (currentIndex + 1) % images.length;
-                images[currentIndex].classList.add('active');
-            }, 1000); // Change d'image toutes les secondes
-        }
-
-        // Appeler la fonction pour démarrer le changement d'images
-        changeGalleryImages();
-
-        // Fonction pour mettre à jour le prix
-        function updatePrice(button, size) {
-            const productItem = button.closest('.product-item');
-            const priceElement = productItem.querySelector('.price');
-            const pricePetit = parseFloat(priceElement.getAttribute('data-price-petit'));
-            const priceGrand = parseFloat(priceElement.getAttribute('data-price-grand'));
-
-            if (size === 'petit') {
-                priceElement.textContent = `${pricePetit.toFixed(2)} €`;
-            } else if (size === 'grand') {
-                priceElement.textContent = `${priceGrand.toFixed(2)} €`;
-            }
-
-            const buttons = productItem.querySelectorAll('.button-group button');
-            buttons.forEach(btn => {
-                btn.classList.remove('active', 'inactive');
-                if (btn === button) {
-                    btn.classList.add('active');
-                } else {
-                    btn.classList.add('inactive');
-                }
-            });
-        }
-    </script>
+    <div class="footer-bottom"><span>© 2026 Fleur de Mot. Tous droits réservés.</span><span>Fait avec 💕 pour chaque moment précieux</span></div>
+  </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function filter(cat,btn){document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');const cards=document.querySelectorAll('.product-card');let visible=0;cards.forEach(c=>{const show=cat==='tout'||c.dataset.cat===cat;c.classList.toggle('hidden',!show);if(show)visible++;});document.getElementById('countDisplay').textContent=visible;}
+function toggleFav(btn){btn.classList.toggle('active');btn.innerHTML=btn.classList.contains('active')?'<i class="fas fa-heart"></i>':'<i class="far fa-heart"></i>';}
+</script>
 </body>
 </html>

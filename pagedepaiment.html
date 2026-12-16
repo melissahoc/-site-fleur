@@ -1,345 +1,204 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Formulaire de Paiement</title>
-    <style>
-        @import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600&display=swap");
-
-        body {
-            height: 100vh;
-            padding: 32px;
-            background: #ffffff; /* Fond blanc */
-            font-family: "Libre Franklin", Verdana, sans-serif;
-            color: #697280;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 0;
-        }
-
-        .w-96 {
-            width: 24rem; /* 384px */
-        }
-
-        .mx-auto {
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .border {
-            border-width: 1px;
-        }
-
-        .border-gray-400 {
-            border-color: #cbd5e0;
-        }
-
-        .rounded-lg {
-            border-radius: 0.5rem;
-        }
-
-        .w-full {
-            width: 100%;
-        }
-
-        .h-auto {
-            height: auto;
-        }
-
-        .p-4 {
-            padding: 1rem;
-        }
-
-        .flex {
-            display: flex;
-        }
-
-        .items-center {
-            align-items: center;
-        }
-
-        .border-b {
-            border-bottom-width: 1px;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mb-4 {
-            margin-bottom: 1rem;
-        }
-
-        .px-3 {
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-        }
-
-        .py-1 {
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-        }
-
-        .bg-white {
-            background-color: #fff;
-        }
-
-        .rounded-sm {
-            border-radius: 0.125rem;
-        }
-
-        .border-gray-300 {
-            border-color: #e2e8f0;
-        }
-
-        .focus-within\:text-gray-900:focus-within {
-            color: #1a202c;
-        }
-
-        .focus-within\:border-gray-500:focus-within {
-            border-color: #a0aec0;
-        }
-
-        .text-xs {
-            font-size: 0.75rem;
-        }
-
-        .tracking-wide {
-            letter-spacing: 0.025em;
-        }
-
-        .uppercase {
-            text-transform: uppercase;
-        }
-
-        .h-8 {
-            height: 2rem;
-        }
-
-        .focus\:outline-none:focus {
-            outline: none;
-        }
-
-        .w-auto {
-            width: auto;
-        }
-
-        .maxlength-3 {
-            maxlength: 3;
-        }
-
-        .h-12 {
-            height: 3rem; /* Bouton moins épais */
-        }
-
-        .bg-rose-clair {
-            background-color: #f9a8d4; /* Rose clair */
-        }
-
-        .hover\:bg-rose-fonce:hover {
-            background-color: #f472b6; /* Rose plus foncé au survol */
-        }
-
-        .focus\:ring-2:focus {
-            box-shadow: 0 0 0 2px rgba(249, 168, 212, 0.5); /* Ombre rose claire */
-        }
-
-        .text-white {
-            color: #fff;
-        }
-
-        .font-bold {
-            font-weight: bold;
-        }
-
-        .text-lg {
-            font-size: 1.125rem; /* Taille de police plus grande */
-        }
-
-        /* Barre de navigation en haut */
-        .top-bar {
-            background-color: #e6e6fa; /* Violet clair */
-            padding: 10px 0; /* Barre moins épaisse */
-            display: flex;
-            justify-content: flex-end; /* Aligner les liens à droite */
-            padding-right: 20px; /* Espacement à droite */
-            width: 100%;
-            position: fixed;
-            top: 0;
-            left: 0;
-        }
-
-        .top-bar a {
-            text-decoration: none;
-            color: white;
-            font-size: 16px;
-            margin: 0 15px;
-            cursor: pointer;
-        }
-
-        .top-bar a:hover {
-            text-decoration: underline;
-        }
-
-        /* Section en bas de la page */
-        .contact-footer {
-            text-align: center;
-            padding: 10px;
-            background-color: #e6e6fa; /* Violet clair */
-            font-size: 16px;
-            color: #333;
-            width: 100%;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-        }
-
-        /* Message de confirmation ou d'erreur */
-        .message {
-            position: fixed;
-            bottom: 60px; /* Au-dessus du footer */
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-size: 14px;
-            text-align: center;
-            z-index: 1000;
-            display: none;
-        }
-
-        .message.success {
-            background-color: #4caf50; /* Vert pour succès */
-            color: white;
-        }
-
-        .message.error {
-            background-color: #f44336; /* Rouge pour erreur */
-            color: white;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paiement — Fleur de Mot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--rose:#f0a0bf;--rose-light:#fce8f0;--rose-deep:#c85c8a;--lav:#e8d5f5;--lav-deep:#9b7bb8;--cream:#fdf7f9;--gold:#c9956e;--dark:#2d1f27;--muted:#8e7d87;--white:#fff;--sh:rgba(200,92,138,.15)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark)}
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,247,249,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(240,160,191,.2);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 2px 24px var(--sh)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--rose-deep);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:.9rem;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--rose);transition:width .3s}
+.nav-links a:hover{color:var(--rose-deep)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--rose-deep)!important;color:#fff!important;padding:9px 22px;border-radius:30px}
+.nav-cta::after{display:none!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px}
+.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(253,247,249,.98);padding:20px 30px 28px;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:4px}
+.nav-links.open li{width:100%}.nav-links.open a{display:block;padding:10px 0;border-bottom:1px solid rgba(240,160,191,.15)}
+.page-header{padding:110px 60px 50px;text-align:center;background:linear-gradient(160deg,var(--rose-light) 0%,var(--lav) 50%,var(--cream) 100%)}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);color:var(--rose-deep);font-size:.73rem;padding:5px 14px;border-radius:20px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.page-header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,3rem);margin-bottom:12px}
+.page-header h1 em{font-style:italic;color:var(--rose-deep)}
+.page-header p{color:var(--muted);max-width:480px;margin:0 auto;line-height:1.6}
+.payment-section{padding:70px 60px 90px}
+.payment-inner{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+.form-card{background:#fff;border-radius:20px;padding:40px;box-shadow:0 8px 40px var(--sh)}
+.form-card h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:6px}
+.form-card>p{color:var(--muted);font-size:.88rem;margin-bottom:32px}
+.form-group{margin-bottom:20px}
+.form-label{display:block;font-size:.85rem;font-weight:500;margin-bottom:8px;color:var(--dark)}
+.form-input{width:100%;padding:12px 16px;border:1.5px solid rgba(240,160,191,.4);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--dark);background:#fff;transition:border-color .3s;outline:none}
+.form-input:focus{border-color:var(--rose-deep)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.section-divider{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--dark);margin:28px 0 20px;padding-bottom:10px;border-bottom:1px solid rgba(240,160,191,.2);display:flex;align-items:center;gap:10px}
+.section-divider i{color:var(--rose)}
+.card-input-wrap{position:relative}
+.card-input-wrap .form-input{padding-right:50px}
+.card-brand{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:1.3rem}
+.pay-methods{display:flex;gap:10px;margin-bottom:24px}
+.pay-method{flex:1;padding:12px;border:1.5px solid rgba(240,160,191,.3);border-radius:10px;cursor:pointer;text-align:center;transition:all .3s;background:#fff}
+.pay-method.selected{border-color:var(--rose-deep);background:var(--rose-light)}
+.pay-method i{font-size:1.5rem;display:block;margin-bottom:5px}
+.pay-method span{font-size:.75rem;font-weight:500}
+.btn-pay{width:100%;padding:16px;background:var(--rose-deep);color:#fff;border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(200,92,138,.35);margin-top:8px}
+.btn-pay:hover{background:#a8457a;transform:translateY(-2px)}
+.secure-badge{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:.78rem;color:var(--muted)}
+.secure-badge i{color:#7bc8a4}
+.error-msg{padding:10px 16px;background:#fde8e8;border:1px solid #e8a0a0;border-radius:8px;font-size:.82rem;color:#c04040;margin-top:8px;display:none}
+.order-card{background:#fff;border-radius:20px;padding:28px;border:1px solid rgba(240,160,191,.2)}
+.order-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(240,160,191,.2)}
+.order-row{display:flex;justify-content:space-between;padding:10px 0;font-size:.88rem;border-bottom:1px solid rgba(240,160,191,.1)}
+.order-row.total{font-weight:600;font-size:1rem;color:var(--rose-deep);border-top:1px solid rgba(240,160,191,.2);border-bottom:none;margin-top:6px;padding-top:14px}
+.order-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid rgba(240,160,191,.1)}
+.order-thumb{width:60px;height:60px;border-radius:10px;background:linear-gradient(135deg,var(--rose-light) 0%,var(--lav) 100%);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0}
+.order-item-info strong{display:block;font-size:.88rem;margin-bottom:3px}
+.order-item-info span{font-size:.78rem;color:var(--muted)}
+.order-item-price{margin-left:auto;font-weight:600;font-size:.9rem;color:var(--rose-deep)}
+.promo-row{display:flex;gap:8px;margin-top:16px}
+.promo-input{flex:1;padding:10px 14px;border:1.5px solid rgba(240,160,191,.4);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none}
+.promo-input:focus{border-color:var(--rose-deep)}
+.promo-btn{padding:10px 16px;background:var(--rose-light);border:1.5px solid var(--rose);border-radius:8px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--rose-deep);font-weight:500;transition:all .3s}
+.promo-btn:hover{background:var(--rose-deep);color:#fff}
+.success-overlay{position:fixed;inset:0;background:rgba(45,31,39,.85);z-index:9999;display:none;align-items:center;justify-content:center}
+.success-overlay.show{display:flex}
+.success-box{background:#fff;border-radius:24px;padding:50px 40px;text-align:center;max-width:420px;width:90%;animation:slideUp .4s}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.success-icon{width:80px;height:80px;background:linear-gradient(135deg,var(--rose-light) 0%,var(--lav) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.5rem;margin:0 auto 24px}
+.success-box h2{font-family:'Playfair Display',serif;font-size:1.8rem;margin-bottom:12px;color:var(--rose-deep)}
+.success-box p{color:var(--muted);font-size:.9rem;line-height:1.65;margin-bottom:28px}
+.success-countdown{font-size:.82rem;color:var(--muted)}
+.success-countdown strong{color:var(--rose-deep)}
+footer{background:#2d1f27;color:rgba(255,255,255,.65);padding:60px 60px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:14px}
+.footer-brand p{font-size:.84rem;line-height:1.75;margin-bottom:24px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .3s}
+.footer-socials a:hover{background:var(--rose);transform:translateY(-2px)}
+.footer-col h4{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{text-decoration:none;color:rgba(255,255,255,.55);font-size:.84rem;transition:color .3s}
+.footer-col ul li a:hover{color:#fce8f0}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
+@media(max-width:1024px){.navbar{padding:0 30px}.page-header,.payment-section{padding-left:30px;padding-right:30px}.payment-inner{grid-template-columns:1fr;gap:30px}.footer-top{grid-template-columns:1fr 1fr;gap:40px}footer{padding-left:30px;padding-right:30px}}
+@media(max-width:768px){.navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}.page-header{padding:90px 20px 40px}.payment-section{padding:40px 20px 70px}.form-row{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}footer{padding:44px 20px 20px}.form-card{padding:28px 20px}}
+</style>
 </head>
 <body>
-    <!-- Barre de navigation en haut -->
-    <div class="top-bar">
-        <a href="pageacceuil.html">Accueil</a>
-        <a href="pagedeconnexion.html">Connexion</a>
-        <a href="pagecontact.html">Contact</a>
-    </div>
-
-    <!-- Formulaire de paiement -->
-    <div class="w-96 mx-auto border border-gray-400 rounded-lg bg-white shadow-lg">
-        <div class="w-full h-auto p-4 flex items-center border-b border-gray-400">
-            <h1 class="w-full text-center">Carte de crédit</h1> <!-- Titre centré -->
+<nav class="navbar" id="navbar">
+  <a href="pageacceuil.html" class="nav-logo">Fleur de Mot <span>✦</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="pageacceuil.html">Accueil</a></li>
+    <li><a href="pageproduit.html">Collections</a></li>
+    <li><a href="pagecreation.html">Créer</a></li>
+    <li><a href="pagelivraison.html">Livraison</a></li>
+    <li><a href="pagecontact.html">Contact</a></li>
+    <li><a href="pagedeconnexion.HTML" class="nav-cta">Connexion</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="page-header">
+  <div class="tag-pill"><i class="fas fa-lock"></i> Paiement sécurisé</div>
+  <h1>Plus qu'une étape pour votre<br><em>cadeau inoubliable</em></h1>
+  <p>Votre commande est presque prête. Finalisez votre paiement en toute sécurité.</p>
+</div>
+<section class="payment-section">
+  <div class="payment-inner">
+    <div class="form-card">
+      <h2>Informations de paiement</h2>
+      <p>Vos données sont protégées par un chiffrement SSL 256 bits.</p>
+      <div class="section-divider"><i class="fas fa-credit-card"></i> Mode de paiement</div>
+      <div class="pay-methods">
+        <div class="pay-method selected" onclick="selectMethod(this)"><i class="fas fa-credit-card"></i><span>Carte bancaire</span></div>
+        <div class="pay-method" onclick="selectMethod(this)"><i class="fas fa-money-bill-wave"></i><span>CCP / Poste</span></div>
+        <div class="pay-method" onclick="selectMethod(this)"><i class="fas fa-hand-holding-usd"></i><span>À la livraison</span></div>
+      </div>
+      <form id="paymentForm" onsubmit="submitPayment(event)">
+        <div class="form-group"><label class="form-label">Titulaire de la carte</label><input class="form-input" id="cardName" type="text" placeholder="Nom sur la carte" required></div>
+        <div class="form-group"><label class="form-label">Numéro de carte</label><div class="card-input-wrap"><input class="form-input" id="cardNumber" type="text" placeholder="0000 0000 0000 0000" maxlength="19" oninput="formatCard(this)" required><span class="card-brand">💳</span></div></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Date d'expiration</label><input class="form-input" id="expiry" type="text" placeholder="MM/AAAA" maxlength="7" oninput="formatExpiry(this)" required></div>
+          <div class="form-group"><label class="form-label">CVV <span style="color:var(--muted);font-weight:400">(3 chiffres)</span></label><input class="form-input" id="cvv" type="text" placeholder="123" maxlength="3" oninput="this.value=this.value.replace(/\D/g,'')" required></div>
         </div>
-        <div class="w-full h-auto p-4">
-            <form id="payment-form">
-                <div class="mb-4 px-3 py-1 bg-white rounded-sm border border-gray-300 focus-within:text-gray-900 focus-within:border-gray-500">
-                    <label for="cc-name" class="text-xs tracking-wide uppercase font-semibold">Nom sur la carte</label>
-                    <input id="cc-name" type="text" name="cc-name" class="w-full h-8 focus:outline-none" placeholder="ex. Jean Dupont">
-                </div>
-
-                <div class="mb-4 px-3 py-1 bg-white rounded-sm border border-gray-300 focus-within:text-gray-900 focus-within:border-gray-500">
-                    <label for="cc-number" class="text-xs tracking-wide uppercase font-semibold">Numéro de carte</label>
-                    <input id="cc-number" type="text" name="cc-number" class="w-full h-8 focus:outline-none" placeholder="16 chiffres">
-                </div>
-
-                <div class="flex mb-4 px-3 py-1 bg-white rounded-sm border border-gray-300 focus-within:border-gray-500">
-                    <div class="w-full focus-within:text-gray-900">
-                        <label for="cc-expiry" class="text-xs tracking-wide uppercase font-semibold">Date d'expiration</label>
-                        <input id="cc-expiry" type="text" class="w-full h-8 focus:outline-none" placeholder="MM / AAAA">
-                    </div>
-
-                    <div class="w-auto focus-within:text-gray-900">
-                        <label for="cc-cvv" class="text-xs tracking-wide uppercase font-semibold">CVV</label>
-                        <input id="cc-cvv" type="text" class="w-full h-8 focus:outline-none" maxlength="3">
-                    </div>
-                </div>
-
-                <button type="submit" class="h-12 w-full rounded-sm bg-rose-clair tracking-wide font-bold text-lg text-white hover:bg-rose-fonce focus:ring-2 focus:ring-rose-clair">Confirmer le paiement</button>
-            </form>
-        </div>
+        <div class="error-msg" id="errorMsg"><i class="fas fa-exclamation-circle"></i> <span id="errorText"></span></div>
+        <button type="submit" class="btn-pay"><i class="fas fa-lock"></i> Payer maintenant</button>
+        <div class="secure-badge"><i class="fas fa-shield-alt"></i> Paiement 100% sécurisé · SSL · Données chiffrées</div>
+      </form>
     </div>
-
-    <!-- Message de confirmation ou d'erreur -->
-    <div id="message" class="message"></div>
-
-    <!-- Section en bas de la page -->
-    <div class="contact-footer">
-        Vous avez une question ou souhaitez passer commande ? Contactez-nous directement.
+    <div>
+      <div class="order-card">
+        <h3>Récapitulatif de commande</h3>
+        <div class="order-item"><div class="order-thumb">🌸</div><div class="order-item-info"><strong>Carte personnalisée</strong><span>Style Rose Éternel</span></div><div class="order-item-price">1 500 DA</div></div>
+        <div class="order-row"><span>Sous-total</span><span>1 500 DA</span></div>
+        <div class="order-row"><span>Livraison Standard</span><span>350 DA</span></div>
+        <div class="order-row total"><span>Total à payer</span><span>1 850 DA</span></div>
+        <div class="promo-row"><input class="promo-input" type="text" placeholder="Code promo..."><button class="promo-btn" type="button">Appliquer</button></div>
+      </div>
+      <div style="margin-top:16px;padding:16px;background:var(--rose-light);border-radius:12px;font-size:.82rem;color:var(--rose-deep)"><strong><i class="fas fa-gift"></i> Emballage cadeau inclus</strong><br><span style="color:var(--muted)">Votre carte sera présentée dans un emballage élégant, prêt à offrir.</span></div>
     </div>
-
-    <script>
-        // Gestion du formulaire de paiement
-        document.getElementById('payment-form').addEventListener('submit', function (event) {
-            event.preventDefault(); // Empêche la soumission du formulaire
-
-            // Récupérer les valeurs des champs
-            const ccName = document.getElementById('cc-name').value.trim();
-            const ccNumber = document.getElementById('cc-number').value.trim();
-            const ccExpiry = document.getElementById('cc-expiry').value.trim();
-            const ccCvv = document.getElementById('cc-cvv').value.trim();
-
-            // Validation du nom sur la carte
-            const nameRegex = /^[A-Za-z\s\-]+$/; // Lettres, espaces et traits d'union
-            if (!nameRegex.test(ccName)) {
-                showMessage('Le nom sur la carte ne doit contenir que des lettres, des espaces et des traits d\'union.', 'error');
-                return;
-            }
-
-            // Validation du numéro de carte (16 chiffres)
-            const cardNumberRegex = /^\d{16}$/; // Exactement 16 chiffres
-            if (!cardNumberRegex.test(ccNumber)) {
-                showMessage('Le numéro de carte doit contenir exactement 16 chiffres.', 'error');
-                return;
-            }
-
-            // Validation de la date d'expiration
-            const expiryRegex = /^(0[1-9]|1[0-2])\/\d{4}$/; // Format MM/AAAA
-            const currentYear = new Date().getFullYear();
-            const expiryYear = parseInt(ccExpiry.split('/')[1], 10);
-
-            if (!expiryRegex.test(ccExpiry)) {
-                showMessage('Le format de la date d\'expiration est invalide. Utilisez MM/AAAA.', 'error');
-                return;
-            }
-
-            if (expiryYear < currentYear) {
-                showMessage('L\'année d\'expiration doit être supérieure ou égale à l\'année en cours.', 'error');
-                return;
-            }
-
-            // Validation du CVV (3 chiffres)
-            const cvvRegex = /^\d{3}$/; // Exactement 3 chiffres
-            if (!cvvRegex.test(ccCvv)) {
-                showMessage('Le CVV doit contenir exactement 3 chiffres.', 'error');
-                return;
-            }
-
-            // Si tout est valide, afficher un message de succès
-            showMessage('Paiement confirmé ! Redirection vers l\'accueil dans 3 secondes...', 'success');
-
-            // Redirection vers la page d'accueil après 3 secondes
-            setTimeout(function () {
-                window.location.href = 'pageacceuil.html';
-            }, 3000);
-        });
-
-        // Fonction pour afficher un message
-        function showMessage(text, type) {
-            const messageDiv = document.getElementById('message');
-            messageDiv.textContent = text;
-            messageDiv.className = `message ${type}`; // Ajouter la classe de type (success ou error)
-            messageDiv.style.display = 'block';
-
-            // Masquer le message après 3 secondes
-            setTimeout(function () {
-                messageDiv.style.display = 'none';
-            }, 3000);
-        }
-    </script>
+  </div>
+</section>
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Commande confirmée !</h2>
+    <p>Merci pour votre confiance. Votre carte personnalisée est en cours de préparation et sera livrée très prochainement.<br><br>Un email de confirmation vous a été envoyé 💌</p>
+    <div class="success-countdown">Redirection dans <strong id="countdownNum">3</strong> secondes...</div>
+  </div>
+</div>
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand"><h3>Fleur de Mot ✦</h3><p>La marque émotionnelle qui transforme vos mots en souvenirs inoubliables.</p><div class="footer-socials"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-tiktok"></i></a><a href="#"><i class="fab fa-pinterest"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a></div></div>
+      <div class="footer-col"><h4>Explorer</h4><ul><li><a href="pageacceuil.html">Accueil</a></li><li><a href="pageproduit.html">Collections</a></li><li><a href="pagecreation.html">Créer une carte</a></li></ul></div>
+      <div class="footer-col"><h4>Occasions</h4><ul><li><a href="pageproduit.html">Anniversaire</a></li><li><a href="pageproduit.html">Amour</a></li><li><a href="pageproduit.html">Mariage</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="pagecontact.html">Nous contacter</a></li><li><a href="pagedeconnexion.HTML">Connexion</a></li><li><a href="#">FAQ</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Fleur de Mot. Tous droits réservés.</span><span>Fait avec 💕 pour chaque moment précieux</span></div>
+  </div>
+</footer>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function selectMethod(el){document.querySelectorAll('.pay-method').forEach(m=>m.classList.remove('selected'));el.classList.add('selected')}
+function formatCard(input){let v=input.value.replace(/\D/g,'').substring(0,16);input.value=v.replace(/(.{4})/g,'$1 ').trim()}
+function formatExpiry(input){let v=input.value.replace(/\D/g,'');if(v.length>=2)v=v.substring(0,2)+'/'+v.substring(2,6);input.value=v}
+function validateCard(){
+  const num=document.getElementById('cardNumber').value.replace(/\s/g,'');
+  const exp=document.getElementById('expiry').value;
+  const cvv=document.getElementById('cvv').value;
+  const name=document.getElementById('cardName').value.trim();
+  if(!name)return'Veuillez saisir le nom du titulaire';
+  if(num.length!==16||!/^\d+$/.test(num))return'Numéro de carte invalide (16 chiffres requis)';
+  if(!/^\d{2}\/\d{4}$/.test(exp))return"Date d'expiration invalide (MM/AAAA)";
+  const[mm,yyyy]=exp.split('/').map(Number);
+  const now=new Date();
+  if(mm<1||mm>12||yyyy<now.getFullYear()||(yyyy===now.getFullYear()&&mm<now.getMonth()+1))return'Cette carte est expirée';
+  if(cvv.length!==3||!/^\d+$/.test(cvv))return'CVV invalide (3 chiffres requis)';
+  return null;
+}
+function submitPayment(e){
+  e.preventDefault();
+  const err=validateCard();
+  const errDiv=document.getElementById('errorMsg');
+  if(err){errDiv.style.display='block';document.getElementById('errorText').textContent=err;return}
+  errDiv.style.display='none';
+  document.getElementById('successOverlay').classList.add('show');
+  let n=3;
+  const timer=setInterval(()=>{n--;document.getElementById('countdownNum').textContent=n;if(n===0){clearInterval(timer);window.location.href='pageacceuil.html'}},1000);
+}
+</script>
 </body>
 </html>

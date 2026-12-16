@@ -1,339 +1,413 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beautiful Blooms</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        integrity="sha512-9J0oDzj33X2s5z8MTIAjN5XUOvSthfvmAo9my2vuaRi2rlAfO66U5uZkdRNXHFbXqRUpHZ1EC06E6yv8DHxRIQ=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
-        /* Styles de base */
-        :root {
-            --color-gray: #737888;
-            --color-lighter-gray: #e3e5ed;
-            --color-light-gray: #f7f7fa;
-            --color-primary: #f79aea;
-            --color-secondary: #e6e6fa;
-            --color-text: #343a40;
-            --color-white: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fleur de Mot — Cartes personnalisées avec âme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--rose:#f0a0bf;--rose-light:#fce8f0;--rose-deep:#c85c8a;--lav:#e8d5f5;--lav-deep:#9b7bb8;--cream:#fdf7f9;--gold:#c9956e;--dark:#2d1f27;--muted:#8e7d87;--white:#fff;--sh:rgba(200,92,138,.15)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
 
-        *,
-        *:before,
-        *:after {
-            box-sizing: inherit;
-        }
+/* NAVBAR */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;padding:0 60px;display:flex;align-items:center;justify-content:space-between;background:rgba(253,247,249,.95);backdrop-filter:blur(16px);border-bottom:1px solid rgba(240,160,191,.2);transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 2px 24px var(--sh)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--rose-deep);text-decoration:none}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;list-style:none;gap:36px;align-items:center}
+.nav-links a{text-decoration:none;color:var(--dark);font-size:.9rem;transition:color .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--rose);transition:width .3s}
+.nav-links a:hover{color:var(--rose-deep)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--rose-deep)!important;color:#fff!important;padding:9px 22px;border-radius:30px}
+.nav-cta::after{display:none!important}.nav-cta:hover{background:#a8457a!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.hamburger span{display:block;width:24px;height:2px;background:var(--dark);border-radius:2px}
+.nav-links.open{display:flex!important;flex-direction:column;position:absolute;top:72px;left:0;right:0;background:rgba(253,247,249,.98);padding:20px 30px 28px;box-shadow:0 10px 30px rgba(0,0,0,.1);gap:4px}
+.nav-links.open li{width:100%}.nav-links.open a{display:block;padding:10px 0;border-bottom:1px solid rgba(240,160,191,.15)}
 
-        html {
-            font-family: "Inter", sans-serif;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 60px 80px;position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;z-index:0}
+.blob1{top:-80px;right:-100px;width:700px;height:700px;background:radial-gradient(circle,var(--lav) 0%,transparent 65%)}
+.blob2{bottom:-100px;left:-80px;width:500px;height:500px;background:radial-gradient(circle,var(--rose-light) 0%,transparent 65%)}
+.hero-inner{max-width:1200px;width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:var(--rose-light);color:var(--rose-deep);font-size:.75rem;font-weight:500;padding:6px 16px;border-radius:20px;margin-bottom:28px;letter-spacing:.08em;text-transform:uppercase}
+.hero-content h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,4vw,3.6rem);line-height:1.15;font-weight:700;margin-bottom:24px}
+.hero-content h1 em{font-style:italic;color:var(--rose-deep)}
+.hero-content p{font-size:1.05rem;line-height:1.75;color:var(--muted);margin-bottom:40px;max-width:480px}
+.hero-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--rose-deep);color:#fff;text-decoration:none;padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:500;transition:all .3s;box-shadow:0 6px 24px rgba(200,92,138,.35)}
+.btn-primary:hover{background:#a8457a;transform:translateY(-2px);box-shadow:0 10px 35px rgba(200,92,138,.45)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;color:var(--dark);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .3s}
+.btn-ghost:hover{color:var(--rose-deep)}
+.btn-icon{width:38px;height:38px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px var(--sh);font-size:.8rem;transition:transform .3s}
+.btn-ghost:hover .btn-icon{transform:scale(1.1)}
+.hero-stats{display:flex;gap:40px;margin-top:50px;padding-top:30px;border-top:1px solid rgba(240,160,191,.25)}
+.hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:1.8rem}
+.hero-stat span{font-size:.78rem;color:var(--muted)}
 
-        body {
-            margin: 0;
-            font-family: 'Roboto', sans-serif;
-            background-color: #fcf7fd;
-            color: var(--color-text);
-        }
+/* CARD MOCKUP */
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center}
+.mock-wrap{position:relative;width:320px;height:420px}
+.mock-shadow{position:absolute;top:28px;left:28px;right:-28px;bottom:-28px;background:var(--lav);border-radius:20px;transform:rotate(-4deg)}
+.mock-card{position:relative;width:100%;height:100%;background:#fff;border-radius:20px;box-shadow:0 20px 60px rgba(45,31,39,.15);overflow:hidden;display:flex;flex-direction:column}
+.mock-top{height:55%;background:linear-gradient(135deg,#fce8f0 0%,#e8d5f5 50%,#fde8d5 100%);display:flex;align-items:center;justify-content:center;position:relative}
+.mock-top::before{content:'';position:absolute;width:130px;height:130px;background:rgba(240,160,191,.2);border-radius:50%;top:10px;left:10px}
+.mock-top::after{content:'';position:absolute;width:80px;height:80px;background:rgba(155,123,184,.2);border-radius:50%;bottom:10px;right:20px}
+.mock-emoji{font-size:4rem;position:relative;z-index:1;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.mock-badge{position:absolute;top:-14px;right:20px;width:48px;height:48px;background:var(--rose-deep);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.2rem;box-shadow:0 4px 14px rgba(200,92,138,.45)}
+.mock-body{flex:1;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.mock-to{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
+.mock-msg{font-family:'Dancing Script',cursive;font-size:1rem;color:var(--dark);line-height:1.6}
+.mock-from{font-family:'Dancing Script',cursive;font-size:.9rem;color:var(--rose-deep);text-align:right}
+.pill{position:absolute;background:#fff;border-radius:50px;padding:10px 18px;box-shadow:0 8px 24px rgba(45,31,39,.12);display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:500}
+.pill i{color:var(--rose)}
+.pill-top{top:-20px;left:-50px;animation:float 4s ease-in-out infinite}
+.pill-bot{bottom:30px;right:-55px;animation:float 4s ease-in-out infinite;animation-delay:1.5s}
 
-        /* Header */
-        header {
-            background-color: var(--color-white);
-            padding: 20px 50px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            height: 80px;
-        }
+/* MARQUEE */
+.marquee{background:var(--rose-deep);overflow:hidden;padding:12px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:scroll 22s linear infinite}
+.marquee-track span{padding:0 28px;font-size:.82rem;color:#fff;letter-spacing:.08em;text-transform:uppercase}
+.marquee-track .sep{color:rgba(255,255,255,.5);padding:0 4px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-        .logo img {
-            height: 80px;
-            width: auto;
-        }
+/* SHARED */
+.section{padding:90px 60px}
+.section-inner{max-width:1200px;margin:0 auto}
+.bg-white{background:#fff}
+.tag-pill{display:inline-flex;align-items:center;gap:6px;background:var(--rose-light);color:var(--rose-deep);font-size:.73rem;padding:5px 14px;border-radius:20px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.section-tag{text-align:center;margin-bottom:14px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3vw,2.6rem);text-align:center;margin-bottom:60px;color:var(--dark);line-height:1.2}
+.section-title em{font-style:italic;color:var(--rose-deep)}
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            margin: 0;
-            padding: 0;
-        }
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.step-card{background:#fff;border-radius:20px;padding:40px 28px;text-align:center;transition:transform .3s,box-shadow .3s;border:1px solid rgba(240,160,191,.15)}
+.step-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px var(--sh)}
+.step-icon{width:80px;height:80px;border-radius:50%;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:2rem;position:relative}
+.s1{background:var(--rose-light)}.s2{background:var(--lav)}.s3{background:#fde8d5}
+.step-badge{position:absolute;top:-4px;right:-4px;width:22px;height:22px;background:var(--rose-deep);color:#fff;border-radius:50%;font-size:.68rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.step-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:12px}
+.step-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
 
-        nav ul li {
-            margin: 0 15px;
-        }
+/* COLLECTIONS */
+.coll-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.coll-card{border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .35s}
+.coll-card:hover{transform:scale(1.025)}
+.coll-img{width:100%;height:260px;object-fit:cover;display:block}
+.coll-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(45,31,39,.88) 0%,transparent 55%);display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+.coll-cat{font-size:.68rem;color:rgba(255,255,255,.65);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.coll-name{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:10px}
+.coll-link{display:inline-flex;align-items:center;gap:6px;color:#fce8f0;font-size:.8rem;text-decoration:none;font-weight:500;opacity:0;transform:translateY(6px);transition:all .3s}
+.coll-card:hover .coll-link{opacity:1;transform:translateY(0)}
 
-        nav ul li a {
-            text-decoration: none;
-            color: var(--color-text);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
+/* PROMISE */
+.promise{background:linear-gradient(135deg,var(--rose-deep) 0%,#8b3576 100%);padding:90px 60px;text-align:center;position:relative;overflow:hidden}
+.promise::before{content:'';position:absolute;width:600px;height:600px;background:rgba(255,255,255,.05);border-radius:50%;top:-250px;right:-150px}
+.promise::after{content:'';position:absolute;width:350px;height:350px;background:rgba(255,255,255,.05);border-radius:50%;bottom:-120px;left:-60px}
+.promise-inner{max-width:1200px;margin:0 auto;position:relative;z-index:1}
+.promise-quote{font-family:'Playfair Display',serif;font-size:clamp(1.6rem,2.8vw,2.4rem);font-style:italic;color:#fff;line-height:1.45;max-width:780px;margin:0 auto 32px}
+.promise-sub{display:block;font-style:normal;font-family:'DM Sans',sans-serif;font-size:.82rem;color:rgba(255,255,255,.65);margin-top:16px;letter-spacing:.1em;text-transform:uppercase}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--rose-deep);text-decoration:none;padding:14px 32px;border-radius:50px;font-size:.95rem;font-weight:600;transition:all .3s;box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.btn-white:hover{background:var(--rose-light);transform:translateY(-2px)}
 
-        nav ul li a:hover {
-            color: var(--color-primary);
-        }
+/* VALUES */
+.values-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.val-card{text-align:center;padding:36px 22px;border-radius:16px;border:1px solid rgba(240,160,191,.18);transition:all .3s}
+.val-card:hover{background:#fff;border-color:var(--rose-light);box-shadow:0 14px 40px var(--sh);transform:translateY(-5px)}
+.val-icon{font-size:2.2rem;margin-bottom:16px}
+.val-card h3{font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:10px}
+.val-card p{font-size:.85rem;color:var(--muted);line-height:1.65}
 
-        .header-text {
-            flex-grow: 1;
-            text-align: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            font-style: italic;
-            font-family: 'Playfair Display', serif;
-            margin: 0 20px;
-            color: #000000;
-        }
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.testi-card{background:var(--cream);border-radius:16px;padding:30px;position:relative;transition:transform .3s}
+.testi-card:hover{transform:translateY(-5px)}
+.testi-badge{position:absolute;top:20px;right:20px;background:var(--rose-light);color:var(--rose-deep);font-size:.68rem;padding:4px 10px;border-radius:20px;font-weight:500}
+.testi-stars{color:var(--gold);font-size:.9rem;letter-spacing:2px;margin-bottom:16px}
+.testi-text{font-size:.92rem;line-height:1.7;margin-bottom:24px;font-style:italic}
+.testi-text::before{content:'"';font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--rose-light);line-height:0;vertical-align:-.9rem;margin-right:3px}
+.testi-author{display:flex;align-items:center;gap:12px}
+.testi-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.av1{background:var(--rose-light)}.av2{background:var(--lav)}.av3{background:#fde8d5}
+.testi-info strong{display:block;font-size:.88rem}
+.testi-info span{font-size:.76rem;color:var(--muted)}
 
-        /* Hero Section */
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 50px;
-            background-color: #e9ecef;
-            position: relative;
-        }
+/* GALLERY */
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:480px}
+.gal-item{border-radius:12px;overflow:hidden}
+.gal-item:first-child{grid-row:span 2}
+.gal-item img{width:100%;height:100%;object-fit:cover;transition:transform .4s;display:block}
+.gal-item:hover img{transform:scale(1.06)}
 
-        .hero-content {
-            max-width: 40%;
-        }
+/* CTA */
+.cta-wrap{padding:80px 60px;text-align:center}
+.cta-inner{max-width:680px;margin:0 auto}
+.cta-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,3vw,3rem);margin-bottom:20px}
+.cta-inner h2 em{color:var(--rose-deep);font-style:italic}
+.cta-inner p{color:var(--muted);font-size:1rem;margin-bottom:36px;line-height:1.7}
 
-        .hero-content h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 3rem;
-            margin-bottom: 20px;
-        }
+/* FOOTER */
+footer{background:var(--dark);color:rgba(255,255,255,.65);padding:60px 60px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding-bottom:50px;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-brand h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:#fff;margin-bottom:14px}
+.footer-brand p{font-size:.84rem;line-height:1.75;margin-bottom:24px}
+.footer-socials{display:flex;gap:10px}
+.footer-socials a{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .3s}
+.footer-socials a:hover{background:var(--rose);transform:translateY(-2px)}
+.footer-col h4{font-family:'Playfair Display',serif;color:#fff;font-size:.95rem;margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{text-decoration:none;color:rgba(255,255,255,.55);font-size:.84rem;transition:color .3s}
+.footer-col ul li a:hover{color:#fce8f0}
+.footer-bottom{padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem}
 
-        .hero-content p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-        }
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-        .hero-video {
-            max-width: 55%;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            position: relative;
-        }
-
-        .hero-video video {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-
-        .video-text {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--color-white);
-            background: rgba(0, 0, 0, 0.6);
-            padding: 10px 20px;
-            border-radius: 5px;
-            text-align: center;
-        }
-
-        /* Gallery Section */
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            padding: 50px;
-        }
-
-        .gallery .image {
-            position: relative;
-            overflow: hidden;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        .gallery .image img {
-            width: 100%;
-            height: auto;
-            transition: transform 0.3s;
-        }
-
-        .gallery .image:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery .desc {
-            position: absolute;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            color: var(--color-white);
-            width: 100%;
-            text-align: center;
-            padding: 10px 0;
-            font-size: 1rem;
-        }
-
-        /* About, Delivery, Contact Sections */
-        .about, .delivery, .contact {
-            padding: 50px;
-            text-align: center;
-            background-color: var(--color-white);
-        }
-
-        .about h2, .delivery h2, .contact h2 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-        }
-
-        .about p, .delivery p, .contact p {
-            font-size: 1.2rem;
-            max-width: 800px;
-            margin: 0 auto 30px;
-        }
-
-        .delivery .delivery-info {
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .delivery .delivery-item {
-            flex: 1 1 250px;
-            max-width: 300px;
-            padding: 20px;
-            background-color: #f8f9fa;
-            border-radius: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: var(--color-text);
-            color: var(--color-white);
-        }
-
-        footer .social-icons {
-            margin-bottom: 10px;
-        }
-
-        footer .social-icons a {
-            color: var(--color-white);
-            margin: 0 10px;
-            font-size: 1.5rem;
-            transition: color 0.3s;
-        }
-
-        footer .social-icons a:hover {
-            color: #e9afe4;
-        }
-    </style>
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .navbar{padding:0 30px}.hero{padding:90px 30px 60px}
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-visual{order:-1}.hero-actions,.hero-stats{justify-content:center}
+  .pill-top{left:-20px}.pill-bot{right:-20px}
+  .section{padding:70px 30px}.steps-grid{grid-template-columns:1fr;gap:20px}
+  .coll-grid{grid-template-columns:repeat(2,1fr)}.values-grid{grid-template-columns:repeat(2,1fr)}
+  .testi-grid{grid-template-columns:1fr}.gal-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto}
+  .gal-item:first-child{grid-row:auto}.gal-item img{height:200px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}.footer-inner,.footer{padding:50px 30px 24px}
+  .promise{padding:70px 30px}
+}
+@media(max-width:768px){
+  .navbar{padding:0 20px}.nav-links{display:none}.hamburger{display:flex}
+  .hero{padding:80px 20px 60px}.hero-stats{flex-wrap:wrap;gap:20px}
+  .coll-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:32px}.footer-bottom{flex-direction:column;gap:8px;text-align:center}
+  footer{padding:44px 20px 20px}.section{padding:60px 20px}.cta-wrap{padding:60px 20px}.promise{padding:60px 20px}
+  .gal-grid{grid-template-columns:1fr 1fr;gap:8px}.gal-item img{height:160px}
+}
+</style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <a href="#">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS66KxfTcITV2NtVhDBIdxqMtlmRDCsvNb_4Q&s" alt="Logo">
-            </a>
-        </div>
-        <p class="header-text">
-            Découvrez nos bouquets de saison!
-            <img src="https://cdn-icons-png.flaticon.com/128/1490/1490679.png" alt="Icon" style="height: 24px; vertical-align: middle; margin-left: 10px;">
-        </p>
-        <nav>
-            <ul>
-                <li><a href="pageacceuil.html">Accueil</a></li>
-                <li><a href="pageproduit.html">Produits</a></li>
-                <li><a href="pagecontact.html">Contact</a></li>
-                <li><a href="pagedeconnexion.html">Connexion</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Des bouquets uniques pour des moments inoubliables</h1>
-            <p>Découvrez la beauté des fleurs fraîches avec nos bouquets soigneusement composés. Parfaits pour célébrer les moments précieux de la vie.</p>
-        </div>
-        <div class="hero-video">
-            <video autoplay loop muted playsinline>
-                <source src="https://videos.pexels.com/video-files/30291449/12985610_640_360_24fps.mp4" type="video/mp4">
-                Votre navigateur ne supporte pas la vidéo.
-            </video>
-            <div class="video-text">
-                <a href="pageproduit.html" style="text-decoration: none; color: white;">Explore More !</a>
+<nav class="navbar" id="navbar">
+  <a href="pageacceuil.html" class="nav-logo">Fleur de Mot <span>✦</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="pageacceuil.html">Accueil</a></li>
+    <li><a href="pageproduit.html">Collections</a></li>
+    <li><a href="pagecreation.html">Créer</a></li>
+    <li><a href="pagelivraison.html">Livraison</a></li>
+    <li><a href="pagecontact.html">Contact</a></li>
+    <li><a href="pagedeconnexion.HTML" class="nav-cta">Connexion</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-tag"><i class="fas fa-heart"></i> Cartes personnalisées avec âme</div>
+      <h1>Dites ce que<br>le cœur ne peut<br>pas <em>exprimer</em></h1>
+      <p>Vous écrivez un message… nous le transformons en une carte élégante et émouvante. Un cadeau unique qui touche le cœur et reste gravé dans la mémoire.</p>
+      <div class="hero-actions">
+        <a href="pagecreation.html" class="btn-primary"><i class="fas fa-pen-nib"></i> Créer ma carte</a>
+        <a href="pageproduit.html" class="btn-ghost"><span class="btn-icon"><i class="fas fa-arrow-right"></i></span> Voir les collections</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>500+</strong><span>Cartes créées</span></div>
+        <div class="hero-stat"><strong>12+</strong><span>Designs exclusifs</span></div>
+        <div class="hero-stat"><strong>98%</strong><span>Clientes satisfaites</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pill pill-top"><i class="fas fa-star"></i> Design exclusif</div>
+      <div class="mock-wrap">
+        <div class="mock-shadow"></div>
+        <div class="mock-card">
+          <div class="mock-badge"><i class="fas fa-heart"></i></div>
+          <div class="mock-top"><div class="mock-emoji">🌸</div></div>
+          <div class="mock-body">
+            <div>
+              <div class="mock-to">À ma chère amie,</div>
+              <div class="mock-msg">Tu es la lumière de mes jours, la douceur dans chaque moment difficile. Merci d'exister…</div>
             </div>
+            <div class="mock-from">Avec tout mon amour 💕</div>
+          </div>
         </div>
-    </section>
+      </div>
+      <div class="pill pill-bot"><i class="fas fa-check-circle"></i> Livraison rapide</div>
+    </div>
+  </div>
+</section>
 
-    <section class="gallery" id="gallery">
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?q=80&w=2574&auto=format&fit=crop" alt="Vase Bouquet 1">
-            <div class="desc">Vase Bouquet 1</div>
-        </div>
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1622658641558-235f26dd270b?q=80&w=2574&auto=format&fit=crop" alt="Paper Wrapped Bouquet 1">
-            <div class="desc">Paper Wrapped Bouquet 1</div>
-        </div>
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1533616688419-b7a585564566?q=80&w=2574&auto=format&fit=crop" alt="Vase Bouquet 2">
-            <div class="desc">Vase Bouquet 2</div>
-        </div>
-        <div class="image">
-            <img src="https://images.unsplash.com/photo-1622658641561-fe2ca339b039?q=80&w=2574&auto=format&fit=crop" alt="Paper Wrapped Bouquet 2">
-            <div class="desc">Paper Wrapped Bouquet 2</div>
-        </div>
-    </section>
+<div class="marquee">
+  <div class="marquee-track">
+    <span>Anniversaire</span><span class="sep">•</span><span>Amour</span><span class="sep">•</span><span>Amitié</span><span class="sep">•</span><span>Félicitations</span><span class="sep">•</span><span>Remerciements</span><span class="sep">•</span><span>Mariage</span><span class="sep">•</span><span>Naissance</span><span class="sep">•</span><span>Personnalisé</span><span class="sep">•</span>
+    <span>Anniversaire</span><span class="sep">•</span><span>Amour</span><span class="sep">•</span><span>Amitié</span><span class="sep">•</span><span>Félicitations</span><span class="sep">•</span><span>Remerciements</span><span class="sep">•</span><span>Mariage</span><span class="sep">•</span><span>Naissance</span><span class="sep">•</span><span>Personnalisé</span><span class="sep">•</span>
+  </div>
+</div>
 
-    <section class="about" id="about">
-        <h2>À Propos de Nous</h2>
-        <p>Depuis plus de 20 ans, nous créons des bouquets uniques avec des fleurs fraîches et locales. Notre passion pour les fleurs se reflète dans chaque création, conçue pour rendre vos moments spéciaux encore plus mémorables.</p>
-    </section>
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag"><span class="tag-pill"><i class="fas fa-magic"></i> Simple & rapide</span></div>
+    <h2 class="section-title">Comment ça <em>fonctionne</em> ?</h2>
+    <div class="steps-grid">
+      <div class="step-card reveal">
+        <div class="step-icon s1">🎨<div class="step-badge">1</div></div>
+        <h3>Choisissez un design</h3>
+        <p>Parcourez nos collections exclusives et choisissez le style qui correspond à l'occasion et à vos goûts.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon s2">✍️<div class="step-badge">2</div></div>
+        <h3>Rédigez votre message</h3>
+        <p>Exprimez vos sentiments dans les mots qui vous viennent du cœur. Prévisualisez votre carte en temps réel.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-icon s3">💝<div class="step-badge">3</div></div>
+        <h3>Offrez & touchez le cœur</h3>
+        <p>Votre carte est créée avec soin. Recevez-la chez vous ou faites-la livrer directement à la personne aimée.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="delivery" id="delivery">
-        <h2>Livraison</h2>
-        <p>Nous offrons un service de livraison rapide et fiable pour vous permettre de recevoir vos bouquets directement chez vous ou à l'adresse de votre choix.</p>
-        <div class="delivery-info">
-            <div class="delivery-item">
-                <h3>Livraison Standard</h3>
-                <p>Livraison sous 24 à 48 heures.</p>
-            </div>
-            <div class="delivery-item">
-                <h3>Livraison Express</h3>
-                <p>Livraison le jour même pour les commandes passées avant midi.</p>
-            </div>
-            <div class="delivery-item">
-                <h3>Points Relais</h3>
-                <p>Retrait disponible dans nos points relais partenaires.</p>
-            </div>
+<section class="section bg-white">
+  <div class="section-inner">
+    <div class="section-tag"><span class="tag-pill"><i class="fas fa-layer-group"></i> Nos collections</span></div>
+    <h2 class="section-title">Trouvez la carte <em>parfaite</em></h2>
+    <div class="coll-grid">
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&auto=format&fit=crop" alt="Amour">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Amour & Romance</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&auto=format&fit=crop" alt="Anniversaire">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Joyeux Anniversaire</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1490750967868-88df5691cc38?w=600&auto=format&fit=crop" alt="Amitié">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Amitié Sincère</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&auto=format&fit=crop" alt="Félicitations">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Félicitations</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&auto=format&fit=crop" alt="Mariage">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Mariage & Fiançailles</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+      <div class="coll-card reveal">
+        <img class="coll-img" src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&auto=format&fit=crop" alt="Merci">
+        <div class="coll-overlay"><div class="coll-cat">Collection</div><div class="coll-name">Merci du Cœur</div><a href="pageproduit.html" class="coll-link">Découvrir <i class="fas fa-arrow-right"></i></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="promise">
+  <div class="promise-inner">
+    <p class="promise-quote">"Vous écrivez un message…<br>nous le transformons en un souvenir inoubliable."<span class="promise-sub">La promesse Fleur de Mot</span></p>
+    <a href="pagecreation.html" class="btn-white"><i class="fas fa-pen-nib"></i> Créer ma carte maintenant</a>
+  </div>
+</div>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag"><span class="tag-pill"><i class="fas fa-gem"></i> Pourquoi nous choisir</span></div>
+    <h2 class="section-title">Une expérience <em>unique</em></h2>
+    <div class="values-grid">
+      <div class="val-card reveal"><div class="val-icon">💎</div><h3>Design Premium</h3><p>Chaque carte est un chef-d'œuvre visuel créé avec soin et raffinement pour impressionner.</p></div>
+      <div class="val-card reveal"><div class="val-icon">💌</div><h3>100% Personnalisé</h3><p>Votre message, votre style, votre émotion — une carte unique comme votre relation.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🚀</div><h3>Livraison Rapide</h3><p>Recevez votre carte dans les meilleurs délais, soigneusement emballée juste pour vous.</p></div>
+      <div class="val-card reveal"><div class="val-icon">🎀</div><h3>Emballage Élégant</h3><p>Présentée dans un emballage raffiné, prête à être offerte comme un vrai cadeau d'exception.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white">
+  <div class="section-inner">
+    <div class="section-tag"><span class="tag-pill"><i class="fas fa-heart"></i> Témoignages</span></div>
+    <h2 class="section-title">Elles ont dit <em>oui</em> à l'émotion</h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-badge">Anniversaire</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Ma meilleure amie a pleuré de joie en voyant sa carte. C'était exactement ce que je voulais dire depuis des années mais je n'arrivais pas à trouver les mots.</p>
+        <div class="testi-author"><div class="testi-av av1">🌸</div><div class="testi-info"><strong>Yasmine B.</strong><span>Alger, Algérie</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-badge">Fête des Mères</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">J'ai offert cette carte à ma mère. Elle l'a encadrée et mise dans sa chambre. La qualité est incroyable, vraiment premium. Je la recommande vivement !</p>
+        <div class="testi-author"><div class="testi-av av2">💜</div><div class="testi-info"><strong>Amira K.</strong><span>Oran, Algérie</span></div></div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-badge">Mariage</div>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Je cherchais quelque chose d'unique pour le mariage de ma sœur. Cette carte était tellement plus significative que n'importe quel cadeau matériel. Sublime !</p>
+        <div class="testi-author"><div class="testi-av av3">🌺</div><div class="testi-info"><strong>Nour M.</strong><span>Constantine, Algérie</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner">
+    <div class="section-tag"><span class="tag-pill"><i class="fab fa-instagram"></i> Inspirations</span></div>
+    <h2 class="section-title">Nos <em>créations</em></h2>
+    <div class="gal-grid">
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1541544537156-7627a7a4aa1c?w=800&auto=format&fit=crop" alt="Inspiration"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1495121553079-4c61bcce1894?w=600&auto=format&fit=crop" alt="Inspiration"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1548438294-1ad5d5f4f063?w=600&auto=format&fit=crop" alt="Inspiration"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1515621061946-eff1c2a352bd?w=600&auto=format&fit=crop" alt="Inspiration"></div>
+      <div class="gal-item"><img src="https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=600&auto=format&fit=crop" alt="Inspiration"></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-wrap">
+  <div class="cta-inner">
+    <h2>Prête à créer votre<br><em>message inoubliable</em> ?</h2>
+    <p>Rejoignez des centaines de personnes qui ont choisi d'exprimer leurs sentiments avec une carte unique et émouvante.</p>
+    <a href="pagecreation.html" class="btn-primary" style="display:inline-flex;margin:0 auto"><i class="fas fa-pen-nib"></i> Commencer à créer — gratuitement</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Fleur de Mot ✦</h3>
+        <p>La marque émotionnelle qui transforme vos mots en souvenirs inoubliables. Des cartes personnalisées avec âme, créées avec amour pour les moments qui comptent.</p>
+        <div class="footer-socials">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-tiktok"></i></a>
+          <a href="#"><i class="fab fa-pinterest"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
         </div>
-    </section>
+      </div>
+      <div class="footer-col"><h4>Explorer</h4><ul><li><a href="pageacceuil.html">Accueil</a></li><li><a href="pageproduit.html">Collections</a></li><li><a href="pagecreation.html">Créer une carte</a></li><li><a href="pagelivraison.html">Livraison</a></li></ul></div>
+      <div class="footer-col"><h4>Occasions</h4><ul><li><a href="pageproduit.html">Anniversaire</a></li><li><a href="pageproduit.html">Amour & Romance</a></li><li><a href="pageproduit.html">Mariage</a></li><li><a href="pageproduit.html">Amitié</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul><li><a href="pagecontact.html">Nous contacter</a></li><li><a href="pagedeconnexion.HTML">Connexion</a></li><li><a href="#">FAQ</a></li><li><a href="#">Confidentialité</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Fleur de Mot. Tous droits réservés.</span><span>Fait avec 💕 pour chaque moment précieux</span></div>
+  </div>
+</footer>
 
-    <section class="contact" id="contact">
-        <h2>Contactez-Nous</h2>
-        <p>Vous avez une question ou souhaitez passer commande ? Contactez-nous directement.</p>
-    </section>
-
-    <footer>
-        <div class="social-icons">
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-facebook"></i></a>
-            <a href="#"><i class="fab fa-pinterest"></i></a>
-        </div>
-        <p>&copy; 2025 Beautiful Blooms Co. Tous droits réservés.</p>
-    </footer>
-
-    <!-- Lien vers le fichier JavaScript externe -->
-    <script src="js/script.js"></script>
+<script>
+window.addEventListener('scroll',()=>document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>10));
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');obs.unobserve(el.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
 </body>
 </html>
